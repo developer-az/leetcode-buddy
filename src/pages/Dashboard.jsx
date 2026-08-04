@@ -56,17 +56,13 @@ export default function Dashboard() {
             </p>
             {next && (
               <div className="flex flex-wrap items-center gap-3 pt-2">
-                <Link to={`/practice/${next.id}`}>
-                  <Button size="lg" className="gap-2">
-                    <Play size={16} fill="currentColor" />
-                    Continue · {next.title}
-                  </Button>
-                </Link>
-                <Link to="/path">
-                  <Button variant="outline" size="lg">
-                    View skill path
-                  </Button>
-                </Link>
+                <Button to={`/practice/${next.id}`} size="lg" className="gap-2">
+                  <Play size={16} fill="currentColor" />
+                  Continue · {next.title}
+                </Button>
+                <Button to="/path" variant="outline" size="lg">
+                  View skill path
+                </Button>
               </div>
             )}
           </div>
@@ -116,11 +112,9 @@ export default function Dashboard() {
                   {next.xp} XP · ~{next.timeLimitMin} min
                 </p>
               </div>
-              <Link to={`/practice/${next.id}`}>
-                <Button className="gap-2 shrink-0">
-                  Open IDE <ArrowRight size={16} />
-                </Button>
-              </Link>
+              <Button to={`/practice/${next.id}`} className="gap-2 shrink-0">
+                Open IDE <ArrowRight size={16} />
+              </Button>
             </Card>
           </section>
         )}

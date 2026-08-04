@@ -111,11 +111,14 @@ export default function SkillDetail() {
                       Method: {method?.name}
                     </Link>
                   </div>
-                  <Link to={`/practice/${p.id}`}>
-                    <Button size="sm" variant={done ? 'outline' : 'default'} className="gap-1.5">
-                      <Play size={12} /> {done ? 'Retry' : 'Solve'}
-                    </Button>
-                  </Link>
+                  <Button
+                    to={`/practice/${p.id}`}
+                    size="sm"
+                    variant={done ? 'outline' : 'default'}
+                    className="gap-1.5"
+                  >
+                    <Play size={12} /> {done ? 'Retry' : 'Solve'}
+                  </Button>
                 </Card>
               );
             })}

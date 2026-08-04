@@ -48,11 +48,9 @@ export default function MethodDetail() {
               </p>
               <h1 className="font-display text-3xl font-bold text-white">{method.name}</h1>
             </div>
-            <Link to={`/skill/${skill?.id}`}>
-              <Button variant="outline" size="sm" className="gap-1.5">
-                <ArrowUp size={14} /> Higher skill: {skill?.name}
-              </Button>
-            </Link>
+            <Button to={`/skill/${skill?.id}`} variant="outline" size="sm" className="gap-1.5">
+              <ArrowUp size={14} /> Higher skill: {skill?.name}
+            </Button>
           </div>
           <p className="text-lg text-[var(--text-muted)] leading-relaxed max-w-2xl">{method.summary}</p>
           <Card className="p-4 border-[var(--accent)]/20 bg-[var(--accent-dim)]">
@@ -140,11 +138,9 @@ export default function MethodDetail() {
                       {done ? ' · solved' : ''}
                     </div>
                   </div>
-                  <Link to={`/practice/${p.id}`}>
-                    <Button size="sm" className="gap-1.5">
-                      <Play size={12} /> Practice
-                    </Button>
-                  </Link>
+                  <Button to={`/practice/${p.id}`} size="sm" className="gap-1.5">
+                    <Play size={12} /> Practice
+                  </Button>
                 </Card>
               );
             })}

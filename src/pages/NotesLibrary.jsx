@@ -106,9 +106,7 @@ export default function NotesLibrary() {
               Open a problem, write tagged comments in your solution or notepad, then hit{' '}
               <strong className="text-white">Harvest notes</strong> or pass the tests.
             </p>
-            <Link to="/">
-              <Button className="mt-3">Start training</Button>
-            </Link>
+            <Button to="/" className="mt-3">Start training</Button>
           </Card>
         )}
 
