@@ -1,37 +1,55 @@
-# LeetCode Buddy
+# Coding Gym
 
-A premium, overlay-based companion app for LeetCode practice. Designed to sit above your browser and guide you through problems with an interview-like experience.
+Interview-form trainer for your computer — a Duolingo / gym-style skill path with a real IDE, progressive methods, and notes harvested from your own code comments.
 
-## Features
+## Why this exists
 
-- **Always-on-Top Overlay**: Stays visible while you code in your browser.
-- **Interview Mode**: Simulates a technical interview with a timer and an AI "interviewer" that provides hints (simulated).
-- **Daily Dashboard**: Track your streaks and daily progress.
-- **Flashcards**: Spaced repetition for algorithm concepts.
-- **Premium UI**: Glassmorphism, dark mode, and smooth animations.
+Technical interviews happen on a keyboard. Coding Gym keeps practice there:
 
-## Getting Started
+- **Skill path** — foundations → compound patterns → peak topics, with unlocks like progressive overload
+- **Methods** — each problem lists techniques; click a method to climb to the higher-level card (intuition, checklist, what it builds into)
+- **In-page IDE** — JavaScript runs against curated tests in-browser; Python / Java / C++ drafts save for interview-language muscle memory
+- **Open notepad** — freeform scratch pad beside the editor
+- **Comment → notes** — tag `METHOD:`, `WHY:`, `PATTERN:` in code or the notepad; harvest into a searchable technique journal
 
-1.  **Install Dependencies**:
-    ```bash
-    npm install
-    ```
+## Quick start
 
-2.  **Run Development Mode**:
-    ```bash
-    npm start
-    ```
-    This will launch the Electron app and the Vite dev server.
+```bash
+npm install
+npm run dev
+```
 
-3.  **Build for Production**:
-    ```bash
-    npm run build
-    ```
+Open the URL Vite prints (usually `http://localhost:5173`).
 
-## Tech Stack
+Optional Electron shell:
 
--   **Electron**: For the desktop overlay capabilities.
--   **React**: For the UI.
--   **Vite**: For fast development and building.
--   **Tailwind CSS** (via Vanilla CSS/Utility classes approach): Styled with custom CSS variables and flexbox/grid.
--   **Framer Motion**: For smooth transitions.
+```bash
+npm start
+```
+
+## How to train
+
+1. Open **Train** → continue the recommended problem (or browse **Skill Path**).
+2. Read the prompt; click method chips to study the technique one level up.
+3. Solve in the editor. Leave concrete comments:
+
+```js
+// METHOD: opposite-ends
+// WHY: array is sorted so sum tells us which pointer to move
+// PATTERN: shrink the side that overshoots the target
+```
+
+4. Hit **Run tests** (JS) or **Harvest notes** — comments sync into **Notes**.
+5. Review notes grouped by method before the next session.
+
+## Stack
+
+- React + Vite
+- CodeMirror 6
+- Tailwind CSS v4
+- Framer Motion
+- Optional Electron + Gemini API
+
+## Data
+
+Progress, drafts, notepads, and notes persist in `localStorage` (and Electron store when running as a desktop app). No account required.
